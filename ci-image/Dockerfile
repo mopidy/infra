@@ -1,6 +1,7 @@
 FROM debian:trixie-slim
 
 LABEL org.opencontainers.image.source=https://github.com/mopidy/infra
+LABEL org.opencontainers.image.description="Debian with the packages for the CI of Mopidy and its extensions"
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN <<EOT
