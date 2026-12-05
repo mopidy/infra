@@ -39,7 +39,7 @@ apt-get install -qy --no-install-recommends \
     libasound2-dev
 
 rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
-EOT
 
 # Allow git to work with directories owned by other users
-RUN git config --system --add safe.directory '*'
+git config --system --add safe.directory '*'
+EOT
