@@ -10,6 +10,8 @@ ENV AGENT_TOOLSDIRECTORY=/opt/hostedtoolcache/
 # Install required Debian packages
 ENV DEBIAN_FRONTEND=noninteractive
 RUN <<EOT
+set -eux
+
 apt-get update -qy
 
 # Basic tools
