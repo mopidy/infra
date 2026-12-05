@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Check Python code for type errors"
+set -euo pipefail
+
+if [ -n "${CI:-}" ]; then
+  uv run ty check --output-format github
+else
+  uv run ty check
+fi

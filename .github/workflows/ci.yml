@@ -20,8 +20,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - name: "ruff check"
+            task: "lint:ruff-check"
+          - name: "ruff format"
+            task: "lint:ruff-format"
           - name: "shellcheck"
             task: "lint:shellcheck"
+          - name: "ty"
+            task: "lint:ty"
           - name: "zizmor"
             task: "lint:zizmor"
 

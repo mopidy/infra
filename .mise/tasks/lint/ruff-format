@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Check Python code formatting"
+set -euo pipefail
+
+if [ -n "${CI:-}" ]; then
+  uv run ruff format --check --output-format github
+else
+  uv run ruff format --check --diff
+fi
