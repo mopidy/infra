@@ -1,1 +1,3 @@
 encryptionsalt: v1:Q4kKgP5viR8=:v1:BukUTINovv7uJRoz:OovB2wh3+8zd/isoKnkr2u3CAwPuDA==
+config:
+  mopidy-infra:cloudflare-account-id: 69a650d43fdc39287d33809a345a59fc
