@@ -7,6 +7,7 @@ RUN <<EOT
 set -eux
 
 apt-get update -qy
+apt-get upgrade -qy
 
 # Tools for GitHub Actions. codecov-action uses curl and gpg.
 apt-get install -qy --no-install-recommends \
