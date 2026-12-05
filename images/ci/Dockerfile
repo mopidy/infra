@@ -1,6 +1,6 @@
 FROM debian:trixie-slim
 
-LABEL org.opencontainers.image.source=https://github.com/mopidy/infrastructure
+LABEL org.opencontainers.image.source=https://github.com/mopidy/infra
 
 # Setup environment for actions/setup-python
 RUN mkdir /__t
