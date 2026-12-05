@@ -1,0 +1,8 @@
+name: mopidy-infra
+description: Infrastructure of the Mopidy project
+main: src/mopidy_infra/
+runtime:
+  name: python
+  options:
+    toolchain: uv
+    virtualenv: .venv
