@@ -6,3 +6,5 @@ runtime:
   options:
     toolchain: uv
     virtualenv: .venv
+backend:
+  url: s3://mopidy-pulumi-state?endpoint=https://69a650d43fdc39287d33809a345a59fc.r2.cloudflarestorage.com&region=auto&s3ForcePathStyle=true
