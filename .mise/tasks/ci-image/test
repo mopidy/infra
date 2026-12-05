@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+#MISE description="Run tox envs of a Mopidy project in mopidy-ci:dev"
+#MISE depends=["ci-image:build"]
+#USAGE arg "<project_dir>" help="Path to a Mopidy project checkout"
+#USAGE arg "[tox_env]..." help="Tox envs to run"
+#
+# Run tox envs like the GitHub Actions workflows of the Mopidy projects do.
+#
+# The tests run on a clone of the project's Git HEAD, so uncommitted changes
+# are not tested and the container does not write to the project directory.
+# Each run starts with an empty uv cache, so that wheels built in an earlier
+# run cannot hide a missing build dependency.
+set -euo pipefail
+
+project=$(cd "$1" && pwd)
+shift
+if [[ $# -eq 0 ]]; then
+    # The envs that build or import the native dependencies.
+    set -- 3.13-lowest 3.15 docs
+fi
+
+uv_image=ghcr.io/astral-sh/uv:latest
+docker pull --quiet "$uv_image" >/dev/null
+
+docker run --rm \
+    --mount "type=bind,source=$project,target=/src,readonly" \
+    --mount "type=image,source=$uv_image,target=/opt/uv" \
+    --env UV_PYTHON_PREFERENCE=only-managed \
+    mopidy-ci:dev \
+    bash -euo pipefail -c '
+        export PATH="/opt/uv:$PATH"
+        git -c advice.detachedHead=false -c init.defaultBranch=main \
+            clone --quiet /src /work
+        cd /work
+        IFS=,
+        uvx --python 3.15 --with tox-uv tox -e "$*"
+    ' test "$@"

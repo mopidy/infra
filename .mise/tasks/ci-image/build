@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Build the CI image as mopidy-ci:dev"
+set -euo pipefail
+
+docker build --pull --tag mopidy-ci:dev ci-image
