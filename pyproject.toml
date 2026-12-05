@@ -1,0 +1,15 @@
+[project]
+name = "mopidy-infra"
+version = "0"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+# Prevent accidental uploads to PyPI.
+classifiers = ["Private :: Do Not Upload"]
+dependencies = []
+
+[dependency-groups]
+dev = ["zizmor>=1.33.1"]
+
+[tool.uv]
+exclude-newer = "3 days"

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Check GitHub Actions workflows for lints"
+set -euo pipefail
+
+if [ -n "${CI:-}" ]; then
+  uv run zizmor --format github .
+else
+  uv run zizmor .
+fi

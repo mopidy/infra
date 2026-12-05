@@ -1,0 +1,16 @@
+[env]
+# Use this repo's virtualenv, not the one of the Mopidy uv workspace in the
+# parent directory.
+UV_PROJECT_ENVIRONMENT = "{{config_root}}/.venv"
+_.python.venv = "{{config_root}}/.venv"
+
+[settings]
+minimum_release_age = "3d"
+
+[tasks.lint]
+description = "Run all linters"
+depends = ["lint:shellcheck", "lint:zizmor"]
+
+[tools]
+shellcheck = "0.11.0"
+uv = "0.13.12"

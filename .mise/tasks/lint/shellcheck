@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Check shell scripts for lints"
+set -euo pipefail
+
+{
+  find .mise/tasks -type f -print0
+  find . -path './.*' -prune -o -name '*.sh' -print0
+} | xargs -0 shellcheck
