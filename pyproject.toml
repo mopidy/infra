@@ -16,7 +16,32 @@ requires = ["uv_build>=0.13.12,<0.14"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = ["zizmor>=1.33.1"]
+dev = [
+    "ruff>=0.17.6",
+    "ty>=1.0.0",
+    "zizmor>=1.33.1",
+]
+
+[tool.ruff]
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "CPY",    # flake8-copyright: the license is in LICENSE
+    #
+    # Conflicting with `ruff format`
+    "COM812", # missing-trailing-comma
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.terminal]
+error-on-warning = true
 
 [tool.uv]
 exclude-newer = "3 days"

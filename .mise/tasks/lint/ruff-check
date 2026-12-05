@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Check Python code for lints"
+set -euo pipefail
+
+if [ -n "${CI:-}" ]; then
+  uv run ruff check --output-format github
+else
+  uv run ruff check
+fi

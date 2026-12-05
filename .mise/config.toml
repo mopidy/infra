@@ -9,7 +9,7 @@ minimum_release_age = "3d"
 
 [tasks.lint]
 description = "Run all linters"
-depends = ["lint:shellcheck", "lint:zizmor"]
+depends = ["lint:*"]
 
 [tools]
 pulumi = "3.279.0"
