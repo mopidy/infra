@@ -1,0 +1,107 @@
+name: CI image
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ci-image.yml"
+      - "ci-image/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/ci-image.yml"
+      - "ci-image/**"
+  schedule:
+    # Weekly, to get the latest Debian packages.
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+# No permissions by default; each job requests what it needs.
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/mopidy/ci
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read # Check out the repositories.
+      packages: write # Push the dated tag, not on pull requests.
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mopidy/mopidy
+          path: projects/mopidy
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mopidy/mopidy-alsamixer
+          path: projects/mopidy-alsamixer
+          persist-credentials: false
+      - run: docker version
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      # The runner has no Docker layer cache, so the build gets the latest
+      # packages.
+      - run: mise run ci-image:test projects/mopidy 3.13-lowest 3.15 docs
+      - run: mise run ci-image:test projects/mopidy-alsamixer 3.15
+      - id: tag
+        if: ${{ github.event_name != 'pull_request' }}
+        run: echo "tag=$(date -u +%Y-%m-%d)-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+      - if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker tag mopidy-ci:dev "$IMAGE:$TAG"
+          docker push "$IMAGE:$TAG"
+
+  verify:
+    name: Verify with GitHub Actions
+    needs: build
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-26.04
+    # The same steps as the CI workflow of Mopidy, with the new image.
+    container: ghcr.io/mopidy/ci:${{ needs.build.outputs.tag }}
+    permissions:
+      contents: read # Check out the repository.
+    env:
+      UV_PYTHON_PREFERENCE: only-managed
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mopidy/mopidy
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - run: uv python install 3.15
+      - run: uvx --python 3.15 --with tox-uv tox -e 3.15 -- --cov-report=xml
+      # Checks that the image has the tools codecov-action needs.
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          dry_run: true
+          fail_ci_if_error: true
+
+  promote:
+    name: Promote to latest
+    needs: [build, verify]
+    runs-on: ubuntu-26.04
+    permissions:
+      packages: write # Move the latest tag.
+    steps:
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create --tag "$IMAGE:latest" "$IMAGE:$TAG"
