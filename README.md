@@ -21,7 +21,7 @@ mise install
 ## CI image
 
 The CI workflows of Mopidy and the extensions run in a Docker image from this
-repo. See [`images/README.md`](images/README.md).
+repo. See [`ci-image/README.md`](ci-image/README.md).
 
 ## License
 
