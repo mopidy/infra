@@ -23,8 +23,7 @@ mise install
 The CI workflows of Mopidy and the extensions run in the image
 `ghcr.io/mopidy/ci`, with `container: ghcr.io/mopidy/ci:latest`. The image has
 the Debian packages that the tests need: GStreamer, the build dependencies of
-pygobject, and the libraries for extensions such as mopidy-alsamixer. The
-workflows install Python with uv.
+pygobject, and the libraries for extensions such as mopidy-alsamixer.
 
 ### Publishing
 
@@ -59,9 +58,6 @@ mise run ci-image:test ../mopidy-alsamixer 3.15 pyright
 Without tox envs, the test runs `3.13-lowest`, `3.15`, and `docs`. The test
 runs on a clone of the project's Git HEAD, so commit the changes you want to
 test.
-
-To check if a package is still needed, remove it from the Dockerfile and run
-the tests of the projects that could need it.
 
 ## License
 
