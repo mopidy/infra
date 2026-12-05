@@ -2,8 +2,7 @@ FROM debian:trixie-slim
 
 LABEL org.opencontainers.image.source=https://github.com/mopidy/infra
 
-# Install required Debian packages
-ENV DEBIAN_FRONTEND=noninteractive
+ARG DEBIAN_FRONTEND=noninteractive
 RUN <<EOT
 set -eux
 
