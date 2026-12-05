@@ -8,5 +8,8 @@ license-files = ["LICENSE"]
 classifiers = ["Private :: Do Not Upload"]
 dependencies = []
 
+[dependency-groups]
+dev = ["zizmor>=1.33.1"]
+
 [tool.uv]
 exclude-newer = "3 days"
