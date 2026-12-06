@@ -1,7 +1,5 @@
 """A Cloudflare DNS zone with its records."""
 
-from __future__ import annotations
-
 from http import HTTPStatus
 from ipaddress import IPv6Address
 from typing import TYPE_CHECKING
