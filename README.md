@@ -83,8 +83,8 @@ mise run pulumi preview
 ### GitHub repos
 
 Pulumi manages the repos of the `mopidy` GitHub org: the description,
-homepage, topics, merge settings, features, and rulesets. It creates new
-repos.
+homepage, topics, merge settings, features, rulesets, and GitHub Pages. It
+creates new repos.
 
 Pulumi does not manage these:
 
@@ -97,8 +97,8 @@ remove it from Pulumi:
 
 1. Run `mise run pulumi state unprotect '<urn of the repo>'`.
 2. Remove the repo from `src/mopidy_infra/github_repos.py`.
-3. Run `mise run pulumi up`. It deletes the rulesets of the repo, and
-   removes the repo from the state only.
+3. Run `mise run pulumi up`. It deletes the rulesets and Pages setup of the
+   repo, and removes the repo from the state only.
 
 ### Setup from scratch
 
@@ -116,7 +116,7 @@ remove it from Pulumi:
 
 3. In the `mopidy` GitHub org, create a GitHub App:
    - Webhook: not active.
-   - Repository permissions: Administration: Read and write.
+   - Repository permissions: Administration and Pages: Read and write.
    - Installation: only on this account.
 
    Generate a private key, and install the app on all repos of the org.

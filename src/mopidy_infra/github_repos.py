@@ -143,6 +143,7 @@ def create() -> None:
             description="The Mopidy APT repository of Debian/Ubuntu packages.",
             homepage_url="https://apt.mopidy.com",
             topics=["apt", "debian", "raspbian", "ubuntu"],
+            pages_cname="apt.mopidy.com",
         ),
         GitHubRepo(
             "gst-plugins-rs-build",
@@ -168,6 +169,7 @@ def create() -> None:
             description="The Mopidy project's website, excluding docs",
             homepage_url="https://mopidy.com",
             has_projects=True,
+            pages_cname="mopidy.com",
         ),
         GitHubRepo(
             "workspace",

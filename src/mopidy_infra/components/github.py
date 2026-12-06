@@ -20,7 +20,7 @@ UNMANAGED_REPO_FIELDS = [
     "ignore_vulnerability_alerts_during_read",
     "is_template",
     "license_template",
-    "pages",
+    "pages",  # RepositoryPages manages Pages.
     "private",
     "security_and_analysis",
     "source_owner",
@@ -50,9 +50,14 @@ class GitHubRepo(pulumi.ComponentResource):
         delete_branch_on_merge: bool = True,
         has_discussions: bool = False,
         has_projects: bool = False,
+        pages_cname: str | None = None,
         opts: pulumi.ResourceOptions | None = None,
     ) -> None:
-        """Create the repo."""
+        """Create the repo.
+
+        With `pages_cname`, GitHub Pages publishes the root of the `main`
+        branch at that domain, with HTTPS only.
+        """
         super().__init__("github:Repo", name, {}, opts)
         self.repo = github.Repository(
             name,
@@ -80,6 +85,16 @@ class GitHubRepo(pulumi.ComponentResource):
                 ignore_changes=UNMANAGED_REPO_FIELDS,
             ),
         )
+        if pages_cname is not None:
+            github.RepositoryPages(
+                name,
+                repository=self.repo.name,
+                build_type="legacy",
+                source={"branch": "main", "path": "/"},
+                cname=pages_cname,
+                https_enforced=True,
+                opts=pulumi.ResourceOptions(parent=self),
+            )
         self.register_outputs({})
 
     def add_ruleset(
