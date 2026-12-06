@@ -12,7 +12,7 @@ def create(*, cloudflare_account_id: str) -> DnsZone:
     zone.google_site_verification("ZX1AZXg7Q5R4y17kjdppamXueEVS-R3iCYy1fYe-WoI")
     zone.email_routing(forward={"jodal@mopidy.com": "stein.magnus@jodal.no"})
     zone.email_policy(
-        dmarc_rua="mailto:f1f58bd8fa044209959e1e4693c89506@dmarc-reports.cloudflare.net",
+        dmarc_rua="mailto:1969b93aed46431bb15f69f3cac27ccf@dmarc-reports.cloudflare.net",
     )
 
     zone.cname("@", "mopidy.github.io")
