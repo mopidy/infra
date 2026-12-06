@@ -87,6 +87,12 @@ mise run pulumi preview
 
 2. Create an account API token with these permissions:
    - Account: Workers R2 Storage: Edit
+   - All zones in the account:
+     - DNS: Edit
+     - Dynamic URL Redirects: Edit
+     - Email Routing Rules: Edit
+     - Zone: Edit
+     - Zone Settings: Edit
 
 3. Create the 1Password Environment `mopidy-infra` with these variables:
    - `CLOUDFLARE_API_TOKEN`: the token.
