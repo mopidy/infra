@@ -3,14 +3,22 @@
 Archived repos are not included, because GitHub rejects changes to them.
 """
 
+from urllib.parse import urlencode
+
+import pulumi
+
 from mopidy_infra.components.github import GitHubRepo
 
 # The ID of the built-in repository role "admin".
 ADMIN_ROLE_ID = 5
 
 
-def create() -> None:
-    """Create the repos and their rulesets."""
+def create(*, zulip_api_key: pulumi.Input[str]) -> None:
+    """Create the repos, their rulesets, and their webhooks.
+
+    Each repo posts its pushes to the topic with the repo name in the Zulip
+    stream "github".
+    """
     project_repos = [
         GitHubRepo(
             "mopidy",
@@ -182,6 +190,19 @@ def create() -> None:
         _add_project_rulesets(repo)
     for repo in other_repos:
         _add_other_rulesets(repo)
+    for repo in [*project_repos, *other_repos]:
+        repo.add_webhook(
+            "zulip",
+            url=pulumi.Output.all(zulip_api_key, repo.repo.name).apply(
+                lambda args: _zulip_webhook_url(api_key=args[0], topic=args[1]),
+            ),
+            events=["push"],
+        )
+
+
+def _zulip_webhook_url(*, api_key: str, topic: str) -> str:
+    query = urlencode({"api_key": api_key, "stream": "github", "topic": topic})
+    return f"https://mopidy.zulipchat.com/api/v1/external/github?{query}"
 
 
 def _add_project_rulesets(repo: GitHubRepo) -> None:

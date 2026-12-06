@@ -97,6 +97,23 @@ class GitHubRepo(pulumi.ComponentResource):
             )
         self.register_outputs({})
 
+    def add_webhook(
+        self,
+        name: str,
+        *,
+        url: pulumi.Input[str],
+        events: Sequence[str],
+    ) -> github.RepositoryWebhook:
+        """Add an active webhook that posts JSON to `url`."""
+        return github.RepositoryWebhook(
+            f"{self._name}-{name}",
+            repository=self.repo.name,
+            active=True,
+            events=list(events),
+            configuration={"url": url, "content_type": "json", "insecure_ssl": False},
+            opts=pulumi.ResourceOptions(parent=self),
+        )
+
     def add_ruleset(
         self,
         name: str,

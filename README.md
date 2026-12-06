@@ -84,7 +84,8 @@ mise run pulumi preview
 
 Pulumi manages the repos of the `mopidy` GitHub org: the description,
 homepage, topics, merge settings, features, rulesets, and GitHub Pages. It
-creates new repos.
+creates new repos. Each repo posts its pushes to the Zulip stream `github`,
+in a topic with the name of the repo.
 
 Pulumi does not manage these:
 
@@ -97,8 +98,8 @@ remove it from Pulumi:
 
 1. Run `mise run pulumi state unprotect '<urn of the repo>'`.
 2. Remove the repo from `src/mopidy_infra/github_repos.py`.
-3. Run `mise run pulumi up`. It deletes the rulesets and Pages setup of the
-   repo, and removes the repo from the state only.
+3. Run `mise run pulumi up`. It deletes the rulesets, Pages setup, and
+   webhook of the repo, and removes the repo from the state only.
 
 ### Setup from scratch
 
@@ -116,7 +117,8 @@ remove it from Pulumi:
 
 3. In the `mopidy` GitHub org, create a GitHub App:
    - Webhook: not active.
-   - Repository permissions: Administration and Pages: Read and write.
+   - Repository permissions: Administration, Pages, and Webhooks: Read and
+     write.
    - Installation: only on this account.
 
    Generate a private key, and install the app on all repos of the org.
@@ -133,6 +135,7 @@ remove it from Pulumi:
      `base64 -i <key>.pem | tr -d '
 '`. The Environment changes line breaks
      to spaces.
+   - `ZULIP_API_KEY`: the API key of the Zulip bot that posts the pushes.
    - `PULUMI_CONFIG_PASSPHRASE`: a new random passphrase.
 
 5. Create the stack, and import the bucket:
