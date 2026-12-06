@@ -68,6 +68,7 @@ source = { editable = "." }
 dependencies = [
     { name = "pulumi" },
     { name = "pulumi-cloudflare" },
+    { name = "pulumi-github" },
 ]
 
 [package.dev-dependencies]
@@ -81,6 +82,7 @@ dev = [
 requires-dist = [
     { name = "pulumi", specifier = ">=3.279.0" },
     { name = "pulumi-cloudflare", specifier = ">=6.24.0" },
+    { name = "pulumi-github", specifier = ">=6.15.1" },
 ]
 
 [package.metadata.requires-dev]
@@ -272,6 +274,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/90/56/a4353cbeaa723bb68e0591b9ab9fedac260801992ee06882174a67cec5ba/pulumi_cloudflare-6.24.0.tar.gz", hash = "sha256:8a342e063751c699b57c40dd34a5359f20c902966258d70c7c0146ed5acdd9f7", size = 2257227, upload-time = "2026-11-12T07:45:10.523Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/a3/7f3e037ae522c4f4713239b9ebdc63939cb91d4906bf5f3c6930785c0f52/pulumi_cloudflare-6.24.0-py3-none-any.whl", hash = "sha256:9c8f3b5884bd81808f76166ad8f301dab3ab2705feb50bbe3bab38a727a81a67", size = 3344440, upload-time = "2026-11-12T07:45:08.593Z" },
+]
+
+[[package]]
+name = "pulumi-github"
+version = "6.15.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "packaging" },
+    { name = "pulumi" },
+    { name = "semver" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d8/74/ecf839d52ad13cfb231c936cff114173d921e4c4bb2e35a36b936202461e/pulumi_github-6.15.1.tar.gz", hash = "sha256:1f9650fa5880a17fb8b1f169f8a9fcebe514fe74b19277aabe07eb53ecdf25c2", size = 272284, upload-time = "2026-11-02T12:02:27.058Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/60/277eb4e3c3ba4c4926055ace8b9e2daad3ec3b3076e4fdc273aa8075cb09/pulumi_github-6.15.1-py3-none-any.whl", hash = "sha256:af4a11b5bfd4cc44489d338ec4e7ff71cb5a7d6a85b8e63d9f833122c7a2b14c", size = 477263, upload-time = "2026-11-02T12:02:25.459Z" },
 ]
 
 [[package]]

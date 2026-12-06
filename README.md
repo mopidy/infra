@@ -80,6 +80,27 @@ mise run pulumi preview
 2. Open a pull request with the preview output. The code owners review it.
 3. After the merge, run `mise run pulumi up` from `main`.
 
+### GitHub repos
+
+Pulumi manages the repos of the `mopidy` GitHub org: the description,
+homepage, topics, merge settings, features, rulesets, and GitHub Pages. It
+creates new repos. Each repo posts its pushes to the Zulip stream `github`,
+in a topic with the name of the repo.
+
+Pulumi does not manage these:
+
+- The "Required checks" ruleset of each repo. The maintainers of a repo change
+  the checks when the repo is ready, for example for a new Python version.
+- Archived repos. GitHub rejects changes to them.
+
+Pulumi never deletes a repo. Before you archive or delete a repo on GitHub,
+remove it from Pulumi:
+
+1. Run `mise run pulumi state unprotect '<urn of the repo>'`.
+2. Remove the repo from `src/mopidy_infra/github_repos.py`.
+3. Run `mise run pulumi up`. It deletes the rulesets, Pages setup, and
+   webhook of the repo, and removes the repo from the state only.
+
 ### Setup from scratch
 
 1. In the Mopidy Cloudflare account, create the R2 bucket
@@ -94,21 +115,41 @@ mise run pulumi preview
      - Zone: Edit
      - Zone Settings: Edit
 
-3. Create the 1Password Environment `mopidy-infra` with these variables:
+3. In the `mopidy` GitHub org, create a GitHub App:
+   - Webhook: not active.
+   - Repository permissions: Administration, Pages, and Webhooks: Read and
+     write.
+   - Installation: only on this account.
+
+   Generate a private key, and install the app on all repos of the org.
+
+4. Create the 1Password Environment `mopidy-infra` with these variables:
    - `CLOUDFLARE_API_TOKEN`: the token.
    - `R2_ACCESS_KEY_ID`: the ID of the token.
    - `R2_SECRET_ACCESS_KEY`: the SHA-256 hash of the token, from
      `printf %s "$TOKEN" | shasum -a 256`.
+   - `GITHUB_APP_ID`: the ID of the GitHub App.
+   - `GITHUB_APP_INSTALLATION_ID`: the ID of the installation, from the URL
+     of the installation settings.
+   - `GITHUB_APP_PEM_BASE64`: the private key as base64, from
+     `base64 -i <key>.pem | tr -d '
+'`. The Environment changes line breaks
+     to spaces.
+   - `ZULIP_API_KEY`: the API key of the Zulip bot that posts the pushes.
    - `PULUMI_CONFIG_PASSPHRASE`: a new random passphrase.
 
-4. Create the stack, and import the bucket:
+5. Create the stack, and import the bucket:
 
    ```sh
    mise run pulumi stack init prod
    mise run pulumi config set cloudflare-account-id <account-id>
+   mise run pulumi config set github:owner mopidy
    mise run pulumi import cloudflare:index/r2Bucket:R2Bucket pulumi-state \
        '<account-id>/mopidy-pulumi-state/default' --generate-code=false
    ```
+
+   Then add `github:appAuth: {}` under `config` in `Pulumi.prod.yaml`. The
+   empty value makes the GitHub provider read the `GITHUB_APP_*` variables.
 
 ## License
 
