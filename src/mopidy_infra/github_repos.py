@@ -32,7 +32,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Mopidy extension for ALSA volume control",
             homepage_url="https://mopidy.com/ext/alsamixer/",
             topics=["alsa", "mopidy", "mopidy-mixer", "python"],
-            has_projects=True,
         ),
         GitHubRepo(
             "mopidy-api-explorer",
@@ -49,7 +48,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Copier template for creating a Mopidy extension",
             homepage_url="https://docs.mopidy.com/latest/extensiondev/",
             topics=["copier-template", "mopidy", "python"],
-            has_projects=True,
         ),
         GitHubRepo(
             "mopidy-local",
@@ -81,7 +79,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             ),
             homepage_url="https://mopidy.com/ext/nad/",
             topics=["mopidy", "mopidy-mixer", "python"],
-            has_projects=True,
         ),
         GitHubRepo(
             "mopidy-orfradio",
@@ -97,7 +94,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="A Mopidy extension for playing music from Pandora.",
             homepage_url="https://mopidy.com/ext/pandora/",
             topics=["mopidy", "pandora", "python"],
-            has_projects=True,
         ),
         GitHubRepo(
             "mopidy-scrobbler",
@@ -106,14 +102,12 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             ),
             homepage_url="https://mopidy.com/ext/scrobbler/",
             topics=["lastfm", "mopidy", "mopidy-frontend", "python"],
-            has_projects=True,
         ),
         GitHubRepo(
             "mopidy-soundcloud",
             description="Mopidy extension for playing music from SoundCloud",
             homepage_url="https://mopidy.com/ext/soundcloud/",
             topics=["mopidy", "mopidy-backend", "python", "soundcloud"],
-            has_projects=True,
         ),
         GitHubRepo(
             "mopidy-spotify",
@@ -121,7 +115,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             homepage_url="https://mopidy.com/ext/spotify/",
             topics=["mopidy", "mopidy-backend", "python", "spotify"],
             has_discussions=True,
-            has_projects=True,
         ),
         GitHubRepo(
             "mopidy-tunein",
@@ -137,7 +130,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             ),
             homepage_url="https://mopidy.com",
             topics=["javascript", "json-rpc", "mopidy", "websockets"],
-            has_projects=True,
         ),
     ]
     other_repos = [
@@ -157,7 +149,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Homebrew formulas for Mopidy and Mopidy extensions",
             homepage_url="https://mopidy.com",
             topics=["homebrew", "mopidy", "tap"],
-            has_projects=True,
         ),
         GitHubRepo(
             "infra",
@@ -168,7 +159,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             "website",
             description="The Mopidy project's website, excluding docs",
             homepage_url="https://mopidy.com",
-            has_projects=True,
             pages_cname="mopidy.com",
         ),
         GitHubRepo(

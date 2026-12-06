@@ -48,7 +48,6 @@ class GitHubRepo(pulumi.ComponentResource):
         topics: Sequence[str] = (),
         allow_auto_merge: bool = False,
         has_discussions: bool = False,
-        has_projects: bool = False,
         pages_cname: str | None = None,
         opts: pulumi.ResourceOptions | None = None,
     ) -> None:
@@ -76,7 +75,7 @@ class GitHubRepo(pulumi.ComponentResource):
             has_issues=True,
             has_wiki=False,
             has_discussions=has_discussions,
-            has_projects=has_projects,
+            has_projects=False,
             opts=pulumi.ResourceOptions(
                 parent=self,
                 protect=True,
