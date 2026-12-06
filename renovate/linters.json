@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Linters that Mopidy and the extensions share in the venv of the uv workspace",
+  "packageRules": [
+    {
+      "description": "Update the exact pins of the shared linters in one PR",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["ruff", "ty"],
+      "groupName": "linters",
+      "groupSlug": "linters"
+    }
+  ]
+}

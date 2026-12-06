@@ -59,6 +59,26 @@ Without tox envs, the test runs `3.13-lowest`, `3.15`, and `docs`. The test
 runs on a clone of the project's Git HEAD, so commit the changes you want to
 test.
 
+## Renovate
+
+The Renovate app updates the dependencies of the repos. The repos extend the
+shared presets in [`renovate/`](renovate/), with `github>` so that the presets
+also work for repos on other platforms:
+
+```json
+{ "extends": ["github>mopidy/infra//renovate/base"] }
+```
+
+- `base.json`: the policy for all repos.
+- `linters.json`: ruff and ty. A new release of a linter can change which code
+  passes CI, so the projects pin exact versions. The versions must be the same
+  in all projects, because the projects share the venv of the uv workspace.
+- `ext.json`: the extensions that are made from `mopidy-ext-template`. It does
+  not extend `base.json`, so that extensions outside the Mopidy org can use it.
+
+The app is installed on selected repos only. When a repo has a Renovate
+config, add the repo to the installation of the app.
+
 ## Pulumi
 
 [Pulumi](https://www.pulumi.com/) manages the shared infrastructure of the
