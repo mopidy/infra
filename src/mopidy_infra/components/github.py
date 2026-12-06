@@ -28,6 +28,7 @@ UNMANAGED_REPO_FIELDS = [
     "squash_merge_commit_message",
     "squash_merge_commit_title",
     "template",
+    "vulnerability_alerts",  # RepositoryVulnerabilityAlerts manages the alerts.
     "web_commit_signoff_required",
 ]
 
@@ -80,6 +81,20 @@ class GitHubRepo(pulumi.ComponentResource):
                 retain_on_delete=True,
                 ignore_changes=UNMANAGED_REPO_FIELDS,
             ),
+        )
+        # Dependabot alerts show the vulnerable dependencies. Renovate makes the
+        # updates, so Dependabot security updates are off.
+        github.RepositoryVulnerabilityAlerts(
+            name,
+            repository=self.repo.name,
+            enabled=True,
+            opts=pulumi.ResourceOptions(parent=self),
+        )
+        github.RepositoryDependabotSecurityUpdates(
+            name,
+            repository=self.repo.name,
+            enabled=False,
+            opts=pulumi.ResourceOptions(parent=self),
         )
         if pages_cname is not None:
             github.RepositoryPages(

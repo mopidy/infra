@@ -103,9 +103,12 @@ mise run pulumi preview
 ### GitHub repos
 
 Pulumi manages the repos of the `mopidy` GitHub org: the description,
-homepage, topics, merge settings, features, rulesets, and GitHub Pages. It
-creates new repos. Each repo posts its pushes to the Zulip stream `github`,
-in a topic with the name of the repo.
+homepage, topics, merge settings, features, rulesets, Dependabot, and GitHub
+Pages. It creates new repos. Each repo posts its pushes to the Zulip stream
+`github`, in a topic with the name of the repo.
+
+Dependabot alerts are on, and Dependabot security updates are off, because
+Renovate makes the updates.
 
 Pulumi does not manage these:
 
