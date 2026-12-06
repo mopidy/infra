@@ -5,9 +5,7 @@ from mopidy_infra.components.dns import DnsZone
 
 def create(*, cloudflare_account_id: str) -> DnsZone:
     """Create the mopidy.com zone and its records."""
-    # DNSSEC stays off until the zone is active after the move of the
-    # registration from another Cloudflare account.
-    zone = DnsZone("mopidy.com", account_id=cloudflare_account_id, dnssec=False)
+    zone = DnsZone("mopidy.com", account_id=cloudflare_account_id)
 
     zone.google_site_verification("ZX1AZXg7Q5R4y17kjdppamXueEVS-R3iCYy1fYe-WoI")
     zone.email_routing(forward={"jodal@mopidy.com": "stein.magnus@jodal.no"})
