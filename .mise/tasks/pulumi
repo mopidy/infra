@@ -4,7 +4,8 @@ set -euo pipefail
 
 # Without --no-masking, op run pipes stdout and stderr, and Pulumi runs as
 # non-interactive. Pulumi's S3 client reads the R2 credentials from the AWS_*
-# variables.
+# variables. The Environment changes line breaks to spaces, so it holds the
+# GitHub App key as base64.
 # shellcheck disable=SC2016 # The inner shell expands the variables.
 exec op run --no-masking \
   --account mopidy.1password.com \
@@ -12,5 +13,7 @@ exec op run --no-masking \
   -- bash -c '
     export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
     export AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
+    GITHUB_APP_PEM_FILE="$(printf %s "$GITHUB_APP_PEM_BASE64" | base64 -d)"
+    export GITHUB_APP_PEM_FILE
     exec pulumi "$@"
   ' pulumi "$@"
