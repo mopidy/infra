@@ -113,7 +113,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Mopidy extension for playing music from Spotify",
             homepage_url="https://mopidy.com/ext/spotify/",
             topics=["mopidy", "mopidy-backend", "python", "spotify"],
-            has_discussions=True,
         ),
         GitHubRepo(
             "mopidy-tunein",

@@ -46,7 +46,6 @@ class GitHubRepo(pulumi.ComponentResource):
         description: str,
         homepage_url: str | None = None,
         topics: Sequence[str] = (),
-        has_discussions: bool = False,
         pages_cname: str | None = None,
         opts: pulumi.ResourceOptions | None = None,
     ) -> None:
@@ -73,7 +72,7 @@ class GitHubRepo(pulumi.ComponentResource):
             merge_commit_message="PR_TITLE",
             has_issues=True,
             has_wiki=False,
-            has_discussions=has_discussions,
+            has_discussions=False,
             has_projects=False,
             opts=pulumi.ResourceOptions(
                 parent=self,
