@@ -22,31 +22,37 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
     project_repos = [
         GitHubRepo(
             "mopidy",
-            description="Mopidy is an extensible music server written in Python",
+            description="Extensible music server written in Python",
             homepage_url="https://mopidy.com",
-            topics=["mopidy", "music-player", "python"],
+            topics=["mopidy", "music-server"],
         ),
         GitHubRepo(
             "mopidy-alsamixer",
             description="Mopidy extension for ALSA volume control",
             homepage_url="https://mopidy.com/ext/alsamixer/",
-            topics=["alsa", "mopidy", "mopidy-mixer", "python"],
+            topics=["alsa", "mopidy"],
         ),
         GitHubRepo(
             "mopidy-api-explorer",
-            description="Mopidy extension which lets you explore the JSON-RPC API.",
+            description=(
+                "Mopidy extension for exploring the JSON-RPC API in a web browser"
+            ),
+            topics=["json-rpc", "mopidy"],
         ),
         GitHubRepo(
             "mopidy-beets",
-            description="Mopidy extension for playing music from a Beets collection",
+            description=(
+                "Mopidy extension for playing music from a Beets library, through "
+                "the Beets web plugin"
+            ),
             homepage_url="https://mopidy.com/ext/beets/",
-            topics=["beets", "mopidy", "mopidy-backend", "python"],
+            topics=["beets", "mopidy"],
         ),
         GitHubRepo(
             "mopidy-ext-template",
             description="Copier template for creating a Mopidy extension",
             homepage_url="https://docs.mopidy.com/latest/extensiondev/",
-            topics=["copier-template", "mopidy", "python"],
+            topics=["copier-template", "mopidy"],
         ),
         GitHubRepo(
             "mopidy-local",
@@ -54,12 +60,13 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
                 "Mopidy extension for playing music from your local music archive"
             ),
             homepage_url="https://mopidy.com/ext/local/",
-            topics=["mopidy", "mopidy-backend", "python"],
+            topics=["mopidy"],
         ),
         GitHubRepo(
             "mopidy-mpd",
-            description="Mopidy extension for controlling playback from MPD clients",
+            description="Mopidy extension for controlling Mopidy from MPD clients",
             homepage_url="https://mopidy.com/ext/mpd/",
+            topics=["mopidy", "mpd"],
         ),
         GitHubRepo(
             "mopidy-mpris",
@@ -68,31 +75,28 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
                 "interface"
             ),
             homepage_url="https://mopidy.com/ext/mpris/",
-            topics=["mopidy", "mopidy-frontend", "mpris", "python"],
+            topics=["mopidy", "mpris"],
         ),
         GitHubRepo(
             "mopidy-nad",
-            description=(
-                "Mopidy extension for controlling volume using an external NAD "
-                "amplifier"
-            ),
+            description="Mopidy extension for controlling volume on a NAD amplifier",
             homepage_url="https://mopidy.com/ext/nad/",
-            topics=["mopidy", "mopidy-mixer", "python"],
+            topics=["mopidy", "nad"],
         ),
         GitHubRepo(
             "mopidy-orfradio",
             description=(
-                "Mopidy extension to access the Austrian ORF radio stations' "
-                "livestreams and 7 day archives"
+                "Mopidy extension for the live streams and 7-day archives of the "
+                "Austrian ORF radio stations"
             ),
             homepage_url="https://mopidy.com/ext/orfradio/",
-            topics=["mopidy", "mopidy-backend", "radio"],
+            topics=["mopidy", "orf", "radio"],
         ),
         GitHubRepo(
             "mopidy-pandora",
-            description="A Mopidy extension for playing music from Pandora.",
+            description="Mopidy extension for playing music from Pandora",
             homepage_url="https://mopidy.com/ext/pandora/",
-            topics=["mopidy", "pandora", "python"],
+            topics=["mopidy", "pandora"],
         ),
         GitHubRepo(
             "mopidy-scrobbler",
@@ -100,53 +104,59 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
                 "Mopidy extension for scrobbling played tracks to Last.fm or Libre.fm"
             ),
             homepage_url="https://mopidy.com/ext/scrobbler/",
-            topics=["lastfm", "mopidy", "mopidy-frontend", "python"],
+            topics=["lastfm", "librefm", "mopidy", "scrobbling"],
         ),
         GitHubRepo(
             "mopidy-soundcloud",
             description="Mopidy extension for playing music from SoundCloud",
             homepage_url="https://mopidy.com/ext/soundcloud/",
-            topics=["mopidy", "mopidy-backend", "python", "soundcloud"],
+            topics=["mopidy", "soundcloud"],
         ),
         GitHubRepo(
             "mopidy-spotify",
             description="Mopidy extension for playing music from Spotify",
             homepage_url="https://mopidy.com/ext/spotify/",
-            topics=["mopidy", "mopidy-backend", "python", "spotify"],
+            topics=["mopidy", "spotify"],
         ),
         GitHubRepo(
             "mopidy-tunein",
-            description="Mopidy extension for playing music from TuneIn",
+            description=(
+                "Mopidy extension for playing radio stations and podcasts from TuneIn"
+            ),
             homepage_url="https://mopidy.com/ext/tunein/",
+            topics=["mopidy", "radio", "tunein"],
         ),
         GitHubRepo(
             "mopidy.js",
             description=(
-                "JavaScript library for controlling a Mopidy music server over a "
-                "WebSocket from browsers or Node.js. This is the foundation of "
-                "Mopidy web clients."
+                "JavaScript library for controlling Mopidy over a WebSocket, from "
+                "web browsers and Node.js"
             ),
             homepage_url="https://mopidy.com",
-            topics=["javascript", "json-rpc", "mopidy", "websockets"],
+            topics=["json-rpc", "mopidy", "websockets"],
         ),
     ]
     other_repos = [
         GitHubRepo(
             "apt",
-            description="The Mopidy APT repository of Debian/Ubuntu packages.",
+            description=(
+                "APT repository with Debian packages of Mopidy and its extensions"
+            ),
             homepage_url="https://apt.mopidy.com",
-            topics=["apt", "debian", "raspbian", "ubuntu"],
+            topics=["apt", "debian", "mopidy", "raspberry-pi"],
             pages_cname="apt.mopidy.com",
         ),
         GitHubRepo(
             "gst-plugins-rs-build",
-            description="Compile and package gst-plugin-rs plugins",
+            description=(
+                "Debian packages of GStreamer Rust plugins, such as the Spotify plugin"
+            ),
         ),
         GitHubRepo(
             "homebrew-mopidy",
             description="Homebrew formulas for Mopidy and Mopidy extensions",
             homepage_url="https://mopidy.com",
-            topics=["homebrew", "mopidy", "tap"],
+            topics=["homebrew", "homebrew-tap", "mopidy"],
         ),
         GitHubRepo(
             "infra",
