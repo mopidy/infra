@@ -25,7 +25,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Mopidy is an extensible music server written in Python",
             homepage_url="https://mopidy.com",
             topics=["mopidy", "music-player", "python"],
-            allow_auto_merge=True,
         ),
         GitHubRepo(
             "mopidy-alsamixer",
@@ -164,7 +163,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
         GitHubRepo(
             "workspace",
             description="Experimental development workspace using uv",
-            allow_auto_merge=True,
         ),
     ]
 
