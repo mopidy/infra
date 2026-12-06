@@ -1,0 +1,9 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Mopidy extensions made from mopidy-ext-template: only updates of the template, with copier update",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["copier"],
+  "vulnerabilityAlerts": {
+    "enabled": false
+  }
+}

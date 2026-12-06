@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Policy for all Mopidy repos: monthly batches, automerge of non-major updates, and vulnerability fixes at any time",
+  "extends": [
+    "config:best-practices",
+    "schedule:monthly",
+    "group:allNonMajor",
+    ":maintainLockFilesMonthly"
+  ],
+  "timezone": "Europe/Oslo",
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 3,
+  "automergeStrategy": "merge-commit",
+  "packageRules": [
+    {
+      "description": "Automerge non-major updates when all checks pass",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest",
+        "lockFileMaintenance"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Make a PR for a major update only after approval in the Dependency Dashboard",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "The projects set the Python versions they support themselves",
+      "matchFileNames": ["**/pyproject.toml"],
+      "matchDepNames": ["python"],
+      "enabled": false
+    },
+    {
+      "description": "The CI workflows use ghcr.io/mopidy/ci:latest on purpose",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/mopidy/ci"],
+      "enabled": false
+    }
+  ]
+}
