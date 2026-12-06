@@ -189,7 +189,8 @@ class DnsZone(pulumi.ComponentResource):
 
         Mail to other addresses goes to `catch_all`, or is dropped.
         """
-        # Cloudflare adds and locks the MX and DKIM records.
+        # Cloudflare adds and locks the MX and DKIM records. The API fills in
+        # an empty name and priority 0, so the code sets the same values.
         settings = cf.EmailRoutingSettings(
             f"{self._name}-email-routing",
             zone_id=self.cf_zone.id,
@@ -198,6 +199,7 @@ class DnsZone(pulumi.ComponentResource):
         cf.EmailRoutingCatchAll(
             f"{self._name}-email-routing-catch-all",
             zone_id=self.cf_zone.id,
+            name="",
             enabled=catch_all is not None,
             matchers=[cf.EmailRoutingCatchAllMatcherArgs(type="all")],
             actions=[
@@ -214,6 +216,8 @@ class DnsZone(pulumi.ComponentResource):
             cf.EmailRoutingRule(
                 f"{self._name}-email-routing-rule-{address}",
                 zone_id=self.cf_zone.id,
+                name="",
+                priority=0,
                 enabled=True,
                 matchers=[
                     cf.EmailRoutingRuleMatcherArgs(
