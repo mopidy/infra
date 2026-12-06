@@ -32,7 +32,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Mopidy extension for ALSA volume control",
             homepage_url="https://mopidy.com/ext/alsamixer/",
             topics=["alsa", "mopidy", "mopidy-mixer", "python"],
-            delete_branch_on_merge=False,
             has_projects=True,
         ),
         GitHubRepo(
@@ -50,7 +49,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Copier template for creating a Mopidy extension",
             homepage_url="https://docs.mopidy.com/latest/extensiondev/",
             topics=["copier-template", "mopidy", "python"],
-            delete_branch_on_merge=False,
             has_projects=True,
         ),
         GitHubRepo(
@@ -74,7 +72,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             ),
             homepage_url="https://mopidy.com/ext/mpris/",
             topics=["mopidy", "mopidy-frontend", "mpris", "python"],
-            delete_branch_on_merge=False,
         ),
         GitHubRepo(
             "mopidy-nad",
@@ -109,7 +106,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             ),
             homepage_url="https://mopidy.com/ext/scrobbler/",
             topics=["lastfm", "mopidy", "mopidy-frontend", "python"],
-            delete_branch_on_merge=False,
             has_projects=True,
         ),
         GitHubRepo(
@@ -131,7 +127,6 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             "mopidy-tunein",
             description="Mopidy extension for playing music from TuneIn",
             homepage_url="https://mopidy.com/ext/tunein/",
-            delete_branch_on_merge=False,
         ),
         GitHubRepo(
             "mopidy.js",
@@ -156,21 +151,18 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
         GitHubRepo(
             "gst-plugins-rs-build",
             description="Compile and package gst-plugin-rs plugins",
-            delete_branch_on_merge=False,
         ),
         GitHubRepo(
             "homebrew-mopidy",
             description="Homebrew formulas for Mopidy and Mopidy extensions",
             homepage_url="https://mopidy.com",
             topics=["homebrew", "mopidy", "tap"],
-            delete_branch_on_merge=False,
             has_projects=True,
         ),
         GitHubRepo(
             "infra",
             description="Mopidy project infrastructure as code",
             homepage_url="https://mopidy.com",
-            delete_branch_on_merge=False,
         ),
         GitHubRepo(
             "website",
