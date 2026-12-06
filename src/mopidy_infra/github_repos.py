@@ -198,8 +198,7 @@ def _add_project_rulesets(repo: GitHubRepo) -> None:
     """Add the rulesets for Mopidy, the extensions, and their libraries.
 
     Changes go through a PR. Admins can push directly. Contributors can only
-    create the branches that the release workflow, Dependabot, and Renovate
-    use.
+    create the branches that the release workflow and Renovate use.
 
     Each repo has its own "Required checks" ruleset that Pulumi does not
     manage, because each repo changes its checks when it is ready, for example
@@ -230,7 +229,6 @@ def _add_project_rulesets(repo: GitHubRepo) -> None:
         excludes=[
             "~DEFAULT_BRANCH",
             "refs/heads/release-*",
-            "refs/heads/dependabot/**",
             "refs/heads/renovate/**",
         ],
         rules={"creation": True},
