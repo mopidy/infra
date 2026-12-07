@@ -52,8 +52,8 @@ class GitHubRepo(pulumi.ComponentResource):
     ) -> None:
         """Create the repo.
 
-        With `pages_cname`, GitHub Pages publishes the root of the `main`
-        branch at that domain, with HTTPS only.
+        With `pages_cname`, GitHub Pages publishes the site that a GitHub
+        Actions workflow in the repo deploys at that domain, with HTTPS only.
         """
         super().__init__("github:Repo", name, {}, opts)
         self.repo = github.Repository(
@@ -100,8 +100,7 @@ class GitHubRepo(pulumi.ComponentResource):
             github.RepositoryPages(
                 name,
                 repository=self.repo.name,
-                build_type="legacy",
-                source={"branch": "main", "path": "/"},
+                build_type="workflow",
                 cname=pages_cname,
                 https_enforced=True,
                 opts=pulumi.ResourceOptions(parent=self),
