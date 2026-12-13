@@ -48,12 +48,17 @@ class GitHubRepo(pulumi.ComponentResource):
         homepage_url: str | None = None,
         topics: Sequence[str] = (),
         pages_cname: str | None = None,
+        pages_tag_pattern: str | None = None,
         opts: pulumi.ResourceOptions | None = None,
     ) -> None:
         """Create the repo.
 
         With `pages_cname`, GitHub Pages publishes the site that a GitHub
         Actions workflow in the repo deploys at that domain, with HTTPS only.
+
+        By default, GitHub lets only workflow runs on `main` deploy the site.
+        With `pages_tag_pattern`, workflow runs on tags that match the pattern
+        can also deploy the site.
         """
         super().__init__("github:Repo", name, {}, opts)
         self.repo = github.Repository(
@@ -97,7 +102,7 @@ class GitHubRepo(pulumi.ComponentResource):
             opts=pulumi.ResourceOptions(parent=self),
         )
         if pages_cname is not None:
-            github.RepositoryPages(
+            pages = github.RepositoryPages(
                 name,
                 repository=self.repo.name,
                 build_type="workflow",
@@ -105,7 +110,43 @@ class GitHubRepo(pulumi.ComponentResource):
                 https_enforced=True,
                 opts=pulumi.ResourceOptions(parent=self),
             )
+            if pages_tag_pattern is not None:
+                self._add_pages_deployment_policies(
+                    pages, tag_pattern=pages_tag_pattern
+                )
         self.register_outputs({})
+
+    def _add_pages_deployment_policies(
+        self,
+        pages: github.RepositoryPages,
+        *,
+        tag_pattern: str,
+    ) -> None:
+        """Let workflow runs on `main` and on matching tags deploy Pages."""
+        environment = github.RepositoryEnvironment(
+            f"{self._name}-github-pages",
+            repository=self.repo.name,
+            environment="github-pages",
+            deployment_branch_policy={
+                "protected_branches": False,
+                "custom_branch_policies": True,
+            },
+            opts=pulumi.ResourceOptions(parent=self, depends_on=[pages]),
+        )
+        github.RepositoryEnvironmentDeploymentPolicy(
+            f"{self._name}-github-pages-main",
+            repository=self.repo.name,
+            environment=environment.environment,
+            branch_pattern="main",
+            opts=pulumi.ResourceOptions(parent=self),
+        )
+        github.RepositoryEnvironmentDeploymentPolicy(
+            f"{self._name}-github-pages-tags",
+            repository=self.repo.name,
+            environment=environment.environment,
+            tag_pattern=tag_pattern,
+            opts=pulumi.ResourceOptions(parent=self),
+        )
 
     def add_webhook(
         self,

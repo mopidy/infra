@@ -25,6 +25,10 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Extensible music server written in Python",
             homepage_url="https://mopidy.com",
             topics=["mopidy", "music-server"],
+            pages_cname="docs.mopidy.com",
+            # The docs workflow also deploys when a release is published. That
+            # workflow run is on the release tag.
+            pages_tag_pattern="v*",
         ),
         GitHubRepo(
             "mopidy-alsamixer",
