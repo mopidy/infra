@@ -16,7 +16,7 @@ def create(*, cloudflare_account_id: str) -> DnsZone:
     zone.cname("@", "mopidy.github.io")
     zone.cname("www", "mopidy.github.io")
     zone.cname("apt", "mopidy.github.io")
-    zone.cname("docs", "readthedocs.io")
+    zone.cname("docs", "mopidy.github.io")
     zone.cname("discourse", "mopidy.hosted-by-discourse.com")
     zone.cname("status", "klja.status.updown.io")
 
