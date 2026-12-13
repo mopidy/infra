@@ -51,7 +51,7 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
         GitHubRepo(
             "mopidy-ext-template",
             description="Copier template for creating a Mopidy extension",
-            homepage_url="https://docs.mopidy.com/latest/extensiondev/",
+            homepage_url="https://docs.mopidy.com/latest/guides/extensiondev/",
             topics=["copier-template", "mopidy"],
         ),
         GitHubRepo(
