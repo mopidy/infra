@@ -143,6 +143,11 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
     ]
     other_repos = [
         GitHubRepo(
+            ".github",
+            description="Default community health files for the Mopidy project",
+            homepage_url="https://mopidy.com",
+        ),
+        GitHubRepo(
             "apt",
             description=(
                 "APT repository with Debian packages of Mopidy and its extensions"
