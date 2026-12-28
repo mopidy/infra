@@ -5,6 +5,7 @@ lazy from collections.abc import Sequence
 
 import pulumi
 import pulumi_github as github
+from pulumi_command import local
 
 # Pulumi manages the description, homepage, topics, merge settings, and
 # features of the repos. Changes to other repo settings in the GitHub UI do not
@@ -112,6 +113,16 @@ class GitHubRepo(pulumi.ComponentResource):
             name,
             repository=self.repo.name,
             enabled=False,
+            opts=pulumi.ResourceOptions(parent=self),
+        )
+        # The GitHub provider has no resource for private vulnerability reporting.
+        # Pulumi does not see changes to the setting in the GitHub UI.
+        local.Command(
+            f"{name}-private-vulnerability-reporting",
+            create=pulumi.Output.format(
+                "gh api --method PUT repos/{0}/private-vulnerability-reporting",
+                self.repo.full_name,
+            ),
             opts=pulumi.ResourceOptions(parent=self),
         )
         if pages_cname is not None:

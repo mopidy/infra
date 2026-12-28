@@ -88,7 +88,9 @@ Cloudflare account.
 `mise run pulumi` gets the secrets from the 1Password Environment
 `mopidy-infra`. You need access to it, and the
 [1Password CLI](https://developer.1password.com/docs/cli/) 2.41.0 or later
-with the desktop app integration.
+with the desktop app integration. You also need the
+[GitHub CLI](https://cli.github.com/), logged in as an owner of the `mopidy`
+GitHub org.
 
 ```sh
 mise run pulumi preview
@@ -109,6 +111,10 @@ stream `github`, in a topic with the name of the repo.
 
 Dependabot alerts are on, and Dependabot security updates are off, because
 Renovate makes the updates.
+
+Private vulnerability reporting is on. The GitHub provider does not support
+this setting, so Pulumi turns it on with `gh api` when it adds a repo. Pulumi
+does not see later changes to the setting on GitHub.
 
 The core developers are owners of the org, so they have admin access to all
 repos. To give an extension maintainer write access to a repo, add the GitHub
