@@ -103,15 +103,22 @@ mise run pulumi preview
 ### GitHub repos
 
 Pulumi manages the repos of the `mopidy` GitHub org: the description,
-homepage, topics, merge settings, features, rulesets, Dependabot, and GitHub
-Pages. It creates new repos. Each repo posts its pushes to the Zulip stream
-`github`, in a topic with the name of the repo.
+homepage, topics, access, merge settings, features, rulesets, Dependabot, and
+GitHub Pages. It creates new repos. Each repo posts its pushes to the Zulip
+stream `github`, in a topic with the name of the repo.
 
 Dependabot alerts are on, and Dependabot security updates are off, because
 Renovate makes the updates.
 
+The core developers are owners of the org, so they have admin access to all
+repos. To give an extension maintainer write access to a repo, add the GitHub
+username to `maintainers` of the repo in `src/mopidy_infra/github_repos.py`.
+Pulumi removes all other users and teams from the repos. See the
+[maintenance policy](https://docs.mopidy.com/latest/about/maintainers/).
+
 Pulumi does not manage these:
 
+- The owners and members of the org.
 - The "Required checks" ruleset of each repo. The maintainers of a repo change
   the checks when the repo is ready, for example for a new Python version.
 - Archived repos. GitHub rejects changes to them.
@@ -142,6 +149,7 @@ remove it from Pulumi:
    - Webhook: not active.
    - Repository permissions: Administration, Pages, and Webhooks: Read and
      write.
+   - Organization permissions: Members: Read-only.
    - Installation: only on this account.
 
    Generate a private key, and install the app on all repos of the org.

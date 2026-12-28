@@ -95,6 +95,7 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             ),
             homepage_url="https://mopidy.com/ext/orfradio/",
             topics=["mopidy", "orf", "radio"],
+            maintainers=["girst"],
         ),
         GitHubRepo(
             "mopidy-pandora",

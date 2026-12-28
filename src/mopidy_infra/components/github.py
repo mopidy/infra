@@ -47,11 +47,16 @@ class GitHubRepo(pulumi.ComponentResource):
         description: str,
         homepage_url: str | None = None,
         topics: Sequence[str] = (),
+        maintainers: Sequence[str] = (),
         pages_cname: str | None = None,
         pages_tag_pattern: str | None = None,
         opts: pulumi.ResourceOptions | None = None,
     ) -> None:
         """Create the repo.
+
+        The GitHub users in `maintainers` get write access. Org owners always
+        have admin access. Pulumi removes the access of all other users and
+        teams.
 
         With `pages_cname`, GitHub Pages publishes the site that a GitHub
         Actions workflow in the repo deploys at that domain, with HTTPS only.
@@ -86,6 +91,14 @@ class GitHubRepo(pulumi.ComponentResource):
                 retain_on_delete=True,
                 ignore_changes=UNMANAGED_REPO_FIELDS,
             ),
+        )
+        github.RepositoryCollaborators(
+            name,
+            repository=self.repo.name,
+            users=[
+                {"username": username, "permission": "push"} for username in maintainers
+            ],
+            opts=pulumi.ResourceOptions(parent=self),
         )
         # Dependabot alerts show the vulnerable dependencies. Renovate makes the
         # updates, so Dependabot security updates are off.
