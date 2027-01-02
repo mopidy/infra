@@ -16,8 +16,8 @@ ADMIN_ROLE_ID = 5
 def create(*, zulip_api_key: pulumi.Input[str]) -> None:
     """Create the repos, their rulesets, and their webhooks.
 
-    Each repo posts its pushes to the topic with the repo name in the Zulip
-    stream "github".
+    Each repo, except the forks, posts its pushes to the topic with the repo
+    name in the Zulip stream "github".
     """
     project_repos = [
         GitHubRepo(
@@ -184,10 +184,19 @@ def create(*, zulip_api_key: pulumi.Input[str]) -> None:
             description="Experimental development workspace using uv",
         ),
     ]
+    # The forks only keep our patches in a public place.
+    forks = [
+        GitHubRepo(
+            "gst-plugins-rs",
+            description="GStreamer plugins written in Rust",
+            has_issues=False,
+            dependabot_alerts=False,
+        ),
+    ]
 
     for repo in project_repos:
         _add_project_rulesets(repo)
-    for repo in other_repos:
+    for repo in [*other_repos, *forks]:
         _add_other_rulesets(repo)
     for repo in [*project_repos, *other_repos]:
         repo.add_webhook(
@@ -246,7 +255,7 @@ def _add_project_rulesets(repo: GitHubRepo) -> None:
 
 
 def _add_other_rulesets(repo: GitHubRepo) -> None:
-    """Add the ruleset for the other repos.
+    """Add the ruleset for the other repos and the forks.
 
     Nobody can delete or force push to the default branch.
     """
