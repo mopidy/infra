@@ -109,8 +109,11 @@ homepage, topics, access, merge settings, features, rulesets, Dependabot, and
 GitHub Pages. It creates new repos. Each repo posts its pushes to the Zulip
 stream `github`, in a topic with the name of the repo.
 
-Dependabot alerts are on, and Dependabot security updates are off, because
-Renovate makes the updates.
+Forks only keep our patches in a public place. They have no issues, Dependabot
+alerts, or Zulip posts, and they do not use Renovate.
+
+In the other repos, Dependabot alerts are on. In all repos, Dependabot security
+updates are off, because Renovate makes the updates.
 
 Private vulnerability reporting is on. The GitHub provider does not support
 this setting, so Pulumi turns it on with `gh api` when it adds a repo. Pulumi

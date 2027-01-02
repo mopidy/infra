@@ -49,6 +49,8 @@ class GitHubRepo(pulumi.ComponentResource):
         homepage_url: str | None = None,
         topics: Sequence[str] = (),
         maintainers: Sequence[str] = (),
+        has_issues: bool = True,
+        dependabot_alerts: bool = True,
         pages_cname: str | None = None,
         pages_tag_pattern: str | None = None,
         opts: pulumi.ResourceOptions | None = None,
@@ -82,7 +84,7 @@ class GitHubRepo(pulumi.ComponentResource):
             delete_branch_on_merge=True,
             merge_commit_title="MERGE_MESSAGE",
             merge_commit_message="PR_TITLE",
-            has_issues=True,
+            has_issues=has_issues,
             has_wiki=False,
             has_discussions=False,
             has_projects=False,
@@ -106,7 +108,7 @@ class GitHubRepo(pulumi.ComponentResource):
         github.RepositoryVulnerabilityAlerts(
             name,
             repository=self.repo.name,
-            enabled=True,
+            enabled=dependabot_alerts,
             opts=pulumi.ResourceOptions(parent=self),
         )
         github.RepositoryDependabotSecurityUpdates(
